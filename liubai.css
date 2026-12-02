@@ -161,23 +161,24 @@
     "JetBrains Mono", "Cascadia Code", "Cascadia Mono", Consolas,
     "Noto Sans Mono CJK SC", "Noto Sans SC", "Microsoft YaHei", monospace;
 
-  /* 侧栏变量：文件夹退半阶，文章为主体，当前项是暖灰药丸。 */
+  /* 侧栏变量：文件夹与图标退半阶，文章为主体，当前项是暖灰胶囊。 */
   --lb-sidebar-text: #2c2b29;
-  --lb-sidebar-folder: var(--lb-sidebar-text);
+  --lb-sidebar-folder: #423f3c;
+  --lb-sidebar-root: #6b6664;
   --lb-sidebar-muted: #8c8683;
   /* 大纲第三层及更深：比 muted 实一点，13px 下仍可读。 */
   --lb-sidebar-faint: #6b6664;
-  --lb-sidebar-icon: var(--lb-sidebar-text);
-  --lb-sidebar-hover: #efeeed;
-  --lb-sidebar-active: #e6e6e6;
+  --lb-sidebar-icon: #7a7571;
+  --lb-sidebar-hover: rgba(28, 25, 23, 0.048);
+  --lb-sidebar-active: rgba(28, 25, 23, 0.088);
   --lb-sidebar-active-text: #161616;
-  --lb-sidebar-guide: #e9e9e9;
+  --lb-sidebar-guide: rgba(28, 25, 23, 0.08);
 
-  /* 侧栏 Lucide 风格 1.75px 线性 SVG 图标掩码。 */
-  --lb-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
-  --lb-icon-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
-  --lb-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
-  --lb-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  /* 侧栏 Lucide 风格线性 SVG 图标掩码（文件树 1.5px，顶栏 1.65px）。 */
+  --lb-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
+  --lb-icon-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
+  --lb-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+  --lb-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
   --lb-icon-tab-files: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3H10a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8Z'/%3E%3Cpath d='M15 3v3a2 2 0 0 0 2 2h3'/%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h9'/%3E%3C/svg%3E");
   --lb-icon-tab-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16'/%3E%3Cpath d='M9 12h11'/%3E%3Cpath d='M9 19h8'/%3E%3Cpath d='M4 10.5v8.5'/%3E%3C/svg%3E");
   --lb-icon-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 19-7-7 7-7'/%3E%3Cpath d='M19 12H5'/%3E%3C/svg%3E");
@@ -1452,7 +1453,7 @@ body {
   background: var(--lb-elevated);
   color: var(--text-color);
   border: 1px solid var(--lb-border-strong);
-  border-radius: 4px;
+  border-radius: 6px;
   font-family: var(--lb-font-sans);
   font-size: 12px;
   box-sizing: border-box;
@@ -1513,6 +1514,7 @@ body {
 }
 
 .file-list-item.active .file-list-item-file-name {
+  color: var(--lb-sidebar-active-text);
   font-weight: 500;
 }
 
@@ -1581,6 +1583,28 @@ body {
   box-sizing: border-box;
 }
 
+#file-library-tree .file-tree-node,
+#file-library-tree .file-library-node {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+#file-library-tree > .file-tree-node.file-node-root > .file-node-children {
+  position: static;
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+}
+
+#file-library-tree
+  .file-tree-node:not(.file-node-root)
+  > .file-node-children {
+  position: static;
+  margin-left: 15px;
+  padding-left: 0;
+  border-left: 1px solid var(--lb-sidebar-guide);
+}
+
 /* 行高 28px + 上下各 1px 外边距（行距 30px）；胶囊 28px 正好盖住内容盒。
  * 背景是绝对定位，内容上的 margin 带不动它，所以保留 1px 偏移对齐内容顶边。 */
 .file-node-background {
@@ -1590,7 +1614,7 @@ body {
   width: auto;
   height: 28px;
   margin-top: 1px;
-  border-radius: 4px;
+  border-radius: 7px;
   border: none !important;
   box-shadow: none !important;
   background: transparent;
@@ -1625,15 +1649,11 @@ body {
 
 .file-library-node[data-is-directory="true"] > .file-node-content {
   color: var(--lb-sidebar-folder);
-  font-weight: 450;
+  font-weight: 400;
 }
 
 .file-library-node[data-is-directory="true"] > .file-node-content:hover {
   color: var(--text-color);
-}
-
-.file-library-node[data-is-directory="true"] > .file-node-content .file-node-icon {
-  color: var(--lb-sidebar-icon);
 }
 
 .file-node-content .file-node-icon,
@@ -1641,7 +1661,7 @@ body {
   flex: 0 0 auto;
   margin-right: 7px;
   font-size: 16px;
-  color: var(--lb-sidebar-text);
+  color: var(--lb-sidebar-icon);
   transition:
     color 0.15s ease,
     opacity 0.15s ease;
@@ -1862,7 +1882,7 @@ body {
   background: transparent;
 }
 
-.file-tree-node:not(.file-node-root):has(> .file-node-content:hover)
+.file-tree-node:not(.file-node-root):not(.active):has(> .file-node-content:hover)
   > .file-node-background {
   background: var(--lb-sidebar-hover);
 }
@@ -1896,15 +1916,24 @@ body {
 #file-library-tree > .file-tree-node.file-node-root > .file-node-content {
   height: auto;
   min-height: 0;
-  color: var(--lb-sidebar-text);
+  color: var(--lb-sidebar-root);
   font-size: 14px;
   font-weight: 500;
-  padding: 6px 8px;
+  letter-spacing: 0.01em;
+  margin: 2px 0 4px;
+  padding: 6px 8px 4px;
+}
+
+#file-library-tree
+  > .file-tree-node.file-node-root
+  > .file-node-content
+  > .file-node-icon {
+  display: none !important;
 }
 
 #file-library-tree > .file-tree-node.file-node-root > .file-node-content:hover {
   background: transparent;
-  color: var(--lb-sidebar-text);
+  color: var(--lb-sidebar-root);
 }
 
 /* 大纲：浮岛条目 + 层级引导线。 */
