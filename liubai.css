@@ -2251,11 +2251,6 @@ footer.ty-footer {
   opacity: 1;
 }
 
-.ty-editor-toolbar-btn.active {
-  background: var(--lb-accent-soft);
-  color: var(--lb-accent);
-}
-
 .ty-editor-toolbar-divider,
 .ty-editor-toolbar-menu-divider {
   background: var(--lb-border);
@@ -2276,11 +2271,6 @@ footer.ty-footer {
 
 .ty-editor-toolbar-menu-item:hover {
   background: var(--lb-sidebar-hover);
-}
-
-.ty-editor-toolbar-menu-item.active {
-  background: var(--lb-accent-soft);
-  color: var(--lb-accent);
 }
 
 .ty-editor-toolbar-tooltip {
