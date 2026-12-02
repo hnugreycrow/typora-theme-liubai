@@ -57,16 +57,16 @@
   --lb-border-strong: rgba(255, 255, 255, 0.18);
   --lb-divider: rgba(255, 255, 255, 0.08);
 
-  --lb-brand: #d97757;
-  --lb-brand-hover: #eb9170;
+  --lb-brand: #4a7eb8;
+  --lb-brand-hover: #6496cf;
   --lb-accent: var(--lb-brand);
   --lb-accent-hover: var(--lb-brand-hover);
-  --lb-accent-soft: rgba(217, 119, 87, 0.18);
-  --lb-focus: #8ab4f8;
-  --lb-accent-ring: rgba(138, 180, 248, 0.26);
-  --lb-link-color: #8ab4f8;
-  --lb-link-hover: #ffbea6;
-  --lb-link-underline: rgba(138, 180, 248, 0.6);
+  --lb-accent-soft: rgba(74, 126, 184, 0.2);
+  --lb-focus: #7daee8;
+  --lb-accent-ring: rgba(125, 174, 232, 0.26);
+  --lb-link-color: #7daee8;
+  --lb-link-hover: #a6c9f4;
+  --lb-link-underline: rgba(125, 174, 232, 0.55);
 
   --lb-quote-bar: #776f71;
   --lb-quote-bg: rgba(250, 249, 245, 0.06);
@@ -78,8 +78,8 @@
   --lb-inline-code: #fdfdfd;
   --lb-inline-code-bg: rgba(255, 255, 255, 0.05);
 
-  --lb-mark-bg: rgba(217, 119, 87, 0.24);
-  --lb-mark-text: #ffe2d4;
+  --lb-mark-bg: rgba(74, 126, 184, 0.28);
+  --lb-mark-text: #dbeafe;
 
   /* 代码块配色。 */
   --lb-code-bg: #212121;
@@ -95,7 +95,7 @@
   --lb-code-type: #eda100;
   --lb-code-property: #a096eb;
   --lb-code-punctuation: #97958d;
-  --lb-code-selection: rgba(217, 119, 87, 0.28);
+  --lb-code-selection: rgba(74, 126, 184, 0.3);
   --lb-code-gutter-border: rgba(255, 255, 255, 0.08);
   --lb-code-border: rgba(255, 255, 255, 0.1);
 
@@ -109,7 +109,7 @@
   --lb-source-type: var(--lb-code-type);
   --lb-source-property: var(--lb-code-property);
   --lb-source-punctuation: var(--lb-code-punctuation);
-  --lb-source-selection: rgba(217, 119, 87, 0.2);
+  --lb-source-selection: rgba(74, 126, 184, 0.24);
 
   /* GitHub 风格 Alert 语义色。 */
   --lb-alert-note: #6da7ec;
@@ -163,7 +163,7 @@
   --lb-sidebar-folder: #bfbcb7;
   --lb-sidebar-root: #a6a29e;
   --lb-sidebar-muted: #9c9395;
-  --lb-sidebar-faint: #776f71;
+  --lb-sidebar-faint: #8f8a87;
   --lb-sidebar-icon: #98938f;
   --lb-sidebar-hover: rgba(255, 255, 255, 0.055);
   --lb-sidebar-active: rgba(255, 255, 255, 0.11);
@@ -189,7 +189,7 @@
   --active-file-border-color: transparent;
   --item-hover-bg-color: var(--lb-sidebar-hover);
   --item-hover-text-color: var(--text-color);
-  --select-text-bg-color: rgba(109, 167, 236, 0.24);
+  --select-text-bg-color: rgba(74, 126, 184, 0.28);
   --select-text-font-color: #fdfdfd;
   --window-border: 1px solid var(--lb-border);
   --rawblock-edit-panel-bd: var(--lb-surface);
@@ -1773,7 +1773,8 @@ body {
     animation: none !important;
   }
 
-  #file-library-tree .file-node-open-state {
+  #file-library-tree .file-node-open-state,
+  #outline-content .outline-expander::before {
     transition: none;
   }
 }
@@ -1887,7 +1888,7 @@ body {
 }
 
 /* 全宽对齐的悬停与选中胶囊（背景落在 .file-node-background，消除缩进引起的左侧歪斜感），
- * 激活行的文件名与图标统一用墨色，陶土色不进入侧栏。 */
+ * 激活行的文件名与图标统一用墨色，强调色不进入侧栏。 */
 .file-tree-node:not(.file-node-root):hover > .file-node-background {
   background: transparent;
 }
@@ -1946,7 +1947,7 @@ body {
   color: var(--lb-sidebar-root);
 }
 
-/* 大纲：浮岛条目 + 层级引导线。 */
+/* 大纲：浮岛条目 + 层级引导线 + Lucide 折叠箭头。 */
 #outline-content {
   padding: 4px 6px 16px;
 }
@@ -1959,6 +1960,7 @@ body {
   border-radius: 7px;
   margin: 1px 2px;
   padding-top: 4px;
+  padding-right: 8px;
   padding-bottom: 4px;
   transition:
     background-color 0.15s ease,
@@ -1976,16 +1978,24 @@ body {
   color: var(--lb-sidebar-text);
 }
 
+.outline-h1:not(:first-child) > .outline-item {
+  margin-top: 6px;
+}
+
 .outline-h2 > .outline-item {
   font-size: 13.5px;
   font-weight: 400;
   color: var(--lb-sidebar-text);
 }
 
+.outline-h2:not(:first-child) > .outline-item {
+  margin-top: 2px;
+}
+
 .outline-h3 > .outline-item {
   font-size: 13px;
   font-weight: 400;
-  color: var(--lb-sidebar-text);
+  color: var(--lb-sidebar-folder);
 }
 
 .outline-h4 > .outline-item,
@@ -1995,8 +2005,6 @@ body {
   font-weight: 400;
   color: var(--lb-sidebar-faint);
 }
-
-
 
 .outline-children {
   position: relative;
@@ -2008,21 +2016,69 @@ body {
 }
 
 .outline-item.outline-item-active {
-  color: var(--lb-heading-color);
+  color: var(--lb-sidebar-active-text);
   background: var(--lb-sidebar-active);
   font-weight: 600;
 }
 
 .outline-item.outline-item-active:hover {
   background: var(--lb-sidebar-active);
+  color: var(--lb-sidebar-active-text);
 }
 
 .outline-label {
   color: inherit;
 }
 
-.outline-expander::before {
-  color: var(--lb-sidebar-icon);
+#outline-content .outline-expander::before,
+#outline-content .outline-expander:hover::before,
+#outline-content .outline-item-open > .outline-item > .outline-expander::before,
+#outline-content
+  .outline-item-open
+  > .outline-item
+  > .outline-expander:hover::before {
+  content: "" !important;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  vertical-align: -1.5px;
+  background-color: var(--lb-sidebar-icon);
+  -webkit-mask-image: var(--lb-icon-chevron);
+  mask-image: var(--lb-icon-chevron);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transform: rotate(0deg);
+  transition:
+    transform 160ms ease-out,
+    background-color 0.15s ease;
+}
+
+#outline-content
+  .outline-item-open
+  > .outline-item
+  > .outline-expander::before,
+#outline-content
+  .outline-item-open
+  > .outline-item
+  > .outline-expander:hover::before {
+  transform: rotate(90deg);
+}
+
+#outline-content .outline-item:hover > .outline-expander::before,
+#outline-content .outline-item.outline-item-active > .outline-expander::before {
+  background-color: var(--lb-sidebar-active-text);
+}
+
+#outline-content .outline-item-single > .outline-item > .outline-expander::before,
+#outline-content
+  .outline-item-single
+  > .outline-item
+  > .outline-expander:hover::before {
+  display: none !important;
 }
 
 #ty-sidebar-footer,
@@ -2369,7 +2425,7 @@ footer.ty-footer {
     --lb-divider: #d7d6d1;
     --lb-accent: #161616;
     --lb-accent-hover: #161616;
-    --lb-link-color: #184f95;
+    --lb-link-color: #1f5185;
     --lb-accent-soft: rgba(22, 22, 22, 0.08);
     --lb-link-underline: rgba(24, 79, 149, 0.34);
     --lb-table-head-bg: #fdfdfd;

@@ -1,8 +1,8 @@
 /*
  * Liubai（留白）— Typora 浅色主题
  *
- * 强调色三档：--lb-brand（陶土，主操作与选中）、--lb-link-color（蓝，正文链接）、
- * --lb-focus（蓝，聚焦环）。
+ * 强调色统一为青墨蓝系：--lb-brand（主操作与选中）、--lb-link-color（正文链接）、
+ * --lb-focus（聚焦环）。
  */
 
 /* ==========================================================================
@@ -60,16 +60,16 @@
   --lb-border-strong: rgba(22, 22, 22, 0.18);
   --lb-divider: rgba(22, 22, 22, 0.08);
 
-  --lb-brand: #d97757;
-  --lb-brand-hover: #c46343;
+  --lb-brand: #2b5b8c;
+  --lb-brand-hover: #214973;
   --lb-accent: var(--lb-brand);
   --lb-accent-hover: var(--lb-brand-hover);
-  --lb-accent-soft: rgba(217, 119, 87, 0.14);
-  --lb-focus: #2a78d6;
-  --lb-accent-ring: rgba(42, 120, 214, 0.22);
-  --lb-link-color: #184f95;
-  --lb-link-hover: #123e78;
-  --lb-link-underline: rgba(24, 79, 149, 0.6);
+  --lb-accent-soft: rgba(43, 91, 140, 0.12);
+  --lb-focus: #2b5b8c;
+  --lb-accent-ring: rgba(43, 91, 140, 0.22);
+  --lb-link-color: #1f5185;
+  --lb-link-hover: #163e68;
+  --lb-link-underline: rgba(31, 81, 133, 0.52);
 
   --lb-quote-bar: #b2acae;
   --lb-quote-bg: rgba(20, 20, 19, 0.04);
@@ -81,8 +81,8 @@
   --lb-inline-code: #161616;
   --lb-inline-code-bg: rgba(6, 6, 6, 0.05);
 
-  --lb-mark-bg: rgba(217, 119, 87, 0.18);
-  --lb-mark-text: #4a2418;
+  --lb-mark-bg: rgba(43, 91, 140, 0.14);
+  --lb-mark-text: #183452;
 
   /* 代码块配色。 */
   --lb-code-bg: #ffffff;
@@ -98,7 +98,7 @@
   --lb-code-type: #835100;
   --lb-code-property: #5645be;
   --lb-code-punctuation: #6d6b67;
-  --lb-code-selection: rgba(217, 119, 87, 0.22);
+  --lb-code-selection: rgba(43, 91, 140, 0.18);
   --lb-code-gutter-border: #ececec;
   --lb-code-border: #e9e9e9;
 
@@ -112,7 +112,7 @@
   --lb-source-type: #835100;
   --lb-source-property: #5645be;
   --lb-source-punctuation: #6d6b67;
-  --lb-source-selection: rgba(217, 119, 87, 0.2);
+  --lb-source-selection: rgba(43, 91, 140, 0.16);
 
   /* GitHub 风格 Alert 语义色。 */
   --lb-alert-note: #256abf;
@@ -193,7 +193,7 @@
   --active-file-border-color: transparent;
   --item-hover-bg-color: var(--lb-sidebar-hover);
   --item-hover-text-color: var(--text-color);
-  --select-text-bg-color: rgba(246, 136, 98, 0.26);
+  --select-text-bg-color: rgba(43, 91, 140, 0.18);
   --select-text-font-color: #161616;
   --window-border: 1px solid var(--lb-border);
   --rawblock-edit-panel-bd: var(--lb-surface);
@@ -1763,7 +1763,8 @@ body {
     animation: none !important;
   }
 
-  #file-library-tree .file-node-open-state {
+  #file-library-tree .file-node-open-state,
+  #outline-content .outline-expander::before {
     transition: none;
   }
 }
@@ -1877,7 +1878,7 @@ body {
 }
 
 /* 全宽对齐的悬停与选中胶囊（背景落在 .file-node-background，消除缩进引起的左侧歪斜感），
- * 激活行的文件名与图标统一用墨色，陶土色不进入侧栏。 */
+ * 激活行的文件名与图标统一用墨色，强调色不进入侧栏。 */
 .file-tree-node:not(.file-node-root):hover > .file-node-background {
   background: transparent;
 }
@@ -1936,7 +1937,7 @@ body {
   color: var(--lb-sidebar-root);
 }
 
-/* 大纲：浮岛条目 + 层级引导线。 */
+/* 大纲：浮岛条目 + 层级引导线 + Lucide 折叠箭头。 */
 #outline-content {
   padding: 4px 6px 16px;
 }
@@ -1949,6 +1950,7 @@ body {
   border-radius: 7px;
   margin: 1px 2px;
   padding-top: 4px;
+  padding-right: 8px;
   padding-bottom: 4px;
   transition:
     background-color 0.15s ease,
@@ -1966,16 +1968,24 @@ body {
   color: var(--lb-sidebar-text);
 }
 
+.outline-h1:not(:first-child) > .outline-item {
+  margin-top: 6px;
+}
+
 .outline-h2 > .outline-item {
   font-size: 13.5px;
   font-weight: 400;
   color: var(--lb-sidebar-text);
 }
 
+.outline-h2:not(:first-child) > .outline-item {
+  margin-top: 2px;
+}
+
 .outline-h3 > .outline-item {
   font-size: 13px;
   font-weight: 400;
-  color: var(--lb-sidebar-text);
+  color: var(--lb-sidebar-folder);
 }
 
 .outline-h4 > .outline-item,
@@ -1985,8 +1995,6 @@ body {
   font-weight: 400;
   color: var(--lb-sidebar-faint);
 }
-
-
 
 .outline-children {
   position: relative;
@@ -1998,21 +2006,69 @@ body {
 }
 
 .outline-item.outline-item-active {
-  color: var(--lb-heading-color);
+  color: var(--lb-sidebar-active-text);
   background: var(--lb-sidebar-active);
   font-weight: 600;
 }
 
 .outline-item.outline-item-active:hover {
   background: var(--lb-sidebar-active);
+  color: var(--lb-sidebar-active-text);
 }
 
 .outline-label {
   color: inherit;
 }
 
-.outline-expander::before {
-  color: var(--lb-sidebar-icon);
+#outline-content .outline-expander::before,
+#outline-content .outline-expander:hover::before,
+#outline-content .outline-item-open > .outline-item > .outline-expander::before,
+#outline-content
+  .outline-item-open
+  > .outline-item
+  > .outline-expander:hover::before {
+  content: "" !important;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  vertical-align: -1.5px;
+  background-color: var(--lb-sidebar-icon);
+  -webkit-mask-image: var(--lb-icon-chevron);
+  mask-image: var(--lb-icon-chevron);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transform: rotate(0deg);
+  transition:
+    transform 160ms ease-out,
+    background-color 0.15s ease;
+}
+
+#outline-content
+  .outline-item-open
+  > .outline-item
+  > .outline-expander::before,
+#outline-content
+  .outline-item-open
+  > .outline-item
+  > .outline-expander:hover::before {
+  transform: rotate(90deg);
+}
+
+#outline-content .outline-item:hover > .outline-expander::before,
+#outline-content .outline-item.outline-item-active > .outline-expander::before {
+  background-color: var(--lb-sidebar-active-text);
+}
+
+#outline-content .outline-item-single > .outline-item > .outline-expander::before,
+#outline-content
+  .outline-item-single
+  > .outline-item
+  > .outline-expander:hover::before {
+  display: none !important;
 }
 
 #ty-sidebar-footer,
@@ -2348,7 +2404,7 @@ footer.ty-footer {
     --text-color: #161616;
     --font-color: #161616;
     --lb-muted: #52514e;
-    --lb-link-color: #184f95;
+    --lb-link-color: #1f5185;
     --lb-surface: #f6f6f4;
     --lb-meta-bg: #f6f6f4;
     --lb-table-head-bg: #f0efec;
