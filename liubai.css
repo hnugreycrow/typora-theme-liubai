@@ -1960,6 +1960,10 @@ body {
 .outline-item:hover {
   background: var(--lb-sidebar-hover);
   color: var(--text-color);
+  margin-left: 2px;
+  margin-right: 2px;
+  border-left: 0;
+  border-right: 0;
 }
 
 .outline-h1 > .outline-item {
