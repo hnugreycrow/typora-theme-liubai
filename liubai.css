@@ -9,11 +9,11 @@
  * 01. 主题变量
  * ========================================================================== */
 
-/* 本地打包字体：与主题同目录的 fonts/，不依赖系统是否安装。
- * SIL OFL 1.1，来源与完整条款见 fonts/OFL.txt。 */
+/* 本地打包字体：与主题同目录的 liubai/，不依赖系统是否安装。
+ * SIL OFL 1.1，来源与完整条款见 liubai/OFL.txt。 */
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("./fonts/JetBrainsMonoVariable.woff2") format("woff2");
+  src: url("./liubai/JetBrainsMonoVariable.woff2") format("woff2");
   font-weight: 100 800;
   font-style: normal;
   font-display: swap;
@@ -21,7 +21,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("./fonts/JetBrainsMonoItalicVariable.woff2") format("woff2");
+  src: url("./liubai/JetBrainsMonoItalicVariable.woff2") format("woff2");
   font-weight: 100 800;
   font-style: italic;
   font-display: swap;
@@ -29,7 +29,7 @@
 
 @font-face {
   font-family: "Noto Serif";
-  src: url("./fonts/NotoSerifVariable.woff2") format("woff2");
+  src: url("./liubai/NotoSerifVariable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;

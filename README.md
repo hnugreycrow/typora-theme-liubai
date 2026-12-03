@@ -21,9 +21,9 @@
 
 ## 安装
 
-1. 下载 `liubai.css`、`liubai-dark.css`，以及整个 `fonts/` 目录
+1. 下载 `liubai.css`、`liubai-dark.css`，以及整个 `liubai/` 字体目录
 2. 打开 Typora：**文件 → 偏好设置 → 外观 → 打开主题文件夹**
-3. 把两个 CSS 与 `fonts/` 一起放进该目录（`fonts/` 必须与 CSS 同层）
+3. 把两个 CSS 与 `liubai/` 一起放进该目录（`liubai/` 必须与 CSS 同层）
 4. 重启 Typora，在主题菜单中选择 **Liubai** 或 **Liubai Dark**
 
 安装后的目录结构：
@@ -32,14 +32,14 @@
 Typora/themes/
 ├── liubai.css
 ├── liubai-dark.css
-└── fonts/
+└── liubai/
     ├── JetBrainsMonoVariable.woff2
     ├── JetBrainsMonoItalicVariable.woff2
     ├── NotoSerifVariable.woff2
     └── OFL.txt
 ```
 
-> `@font-face` 使用 `./fonts/...` 相对路径。只复制 CSS 而不带 `fonts/` 不会报错，但代码与正文西文会静默回退到系统字体。
+> `@font-face` 使用 `./liubai/...` 相对路径。只复制 CSS 而不带 `liubai/` 不会报错，但代码与正文西文会静默回退到系统字体。
 
 ## 字体
 
@@ -48,7 +48,7 @@ Typora/themes/
 | `JetBrainsMonoVariable.woff2` / `...ItalicVariable.woff2` | JetBrains Mono | <https://github.com/JetBrains/JetBrainsMono> |
 | `NotoSerifVariable.woff2` | Noto Serif（仅拉丁/希腊/西里尔） | <https://github.com/notofonts/latin-greek-cyrillic> |
 
-三套字体均以 [SIL Open Font License 1.1](fonts/OFL.txt) 授权，可自由使用、修改与再分发（含商用），要求随附版权声明与本许可、不得单独售卖字体本身。中文不随包，仍由系统字体（思源黑体 / 苹方 / 雅黑）提供。
+三套字体均以 [SIL Open Font License 1.1](liubai/OFL.txt) 授权，可自由使用、修改与再分发（含商用），要求随附版权声明与本许可、不得单独售卖字体本身。中文不随包，仍由系统字体（思源黑体 / 苹方 / 雅黑）提供。
 
 ## 许可
 
