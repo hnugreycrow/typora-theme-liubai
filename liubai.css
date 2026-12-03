@@ -187,6 +187,7 @@
   --control-text-color: var(--lb-muted);
   --control-text-hover-color: var(--text-color);
   --heading-char-color: #9a9295;
+  --blur-text-color: #b5afb1;
   --active-file-bg-color: var(--lb-sidebar-active);
   --active-file-text-color: var(--lb-sidebar-active-text);
   --active-file-border-color: transparent;
@@ -419,7 +420,9 @@ body {
     background-color 0.15s ease,
     border-color 0.15s ease,
     box-shadow 0.15s ease,
-    transform 0.1s ease;
+    transform 0.1s ease,
+    opacity 0.2s ease,
+    filter 0.2s ease;
 }
 
 #write .md-task-list-item > input:hover {
@@ -768,15 +771,181 @@ body {
   color: var(--lb-alert-caution);
 }
 
-/* 专注模式：非当前块淡化。 */
-.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) * {
-  opacity: 0.34;
-  transition: opacity 0.2s ease;
-}
+/* 专注模式：用 --blur-text-color 统一淡化非当前块，避免子元素叠乘 opacity
+ * 导致加粗/行内代码/代码块逐层变淡甚至不可见。 */
+@media screen {
+  /* 覆盖 Typora base.css 写死的 color: #111，保持低权重以不盖过 h5/h6/blockquote 自身色。 */
+  .on-focus-mode .md-focus,
+  .on-focus-mode .md-focus-container {
+    color: var(--text-color);
+  }
 
-.on-focus-mode .md-end-block.md-focus *,
-.on-focus-mode .md-end-block.md-focus-container * {
-  opacity: 1;
+  .on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container),
+  .on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container) * {
+    color: var(--blur-text-color) !important;
+  }
+
+  /* 列表：圆点/序号与任务复选框同步退灰。 */
+  .on-focus-mode #write li:not(.md-focus-container),
+  .on-focus-mode #write li:not(.md-focus-container)::marker {
+    color: var(--blur-text-color);
+  }
+
+  /* 嵌套列表：光标在子项时，父项文案已淡化，其标记与复选框同步退灰。
+   * 独立规则拆写，确保不支持 :has() 的旧内核仍生效上方基础规则。 */
+  .on-focus-mode
+    #write
+    li.md-focus-container:not(
+      :has(> .md-focus, > .md-focus-container:not(ul):not(ol))
+    )::marker {
+    color: var(--blur-text-color);
+  }
+
+  .on-focus-mode #write .md-task-list-item:not(.md-focus-container) > input {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+
+  .on-focus-mode
+    #write
+    .md-task-list-item.md-focus-container:not(
+      :has(> .md-focus, > .md-focus-container:not(ul):not(ol))
+    )
+    > input {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+
+  /* 内联装饰（链接下划线、行内代码底、高亮、脚注角标、按键、图片）。 */
+  .on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container) a {
+    text-decoration-color: currentColor;
+  }
+
+  .on-focus-mode
+    #write
+    .md-end-block:not(.md-focus):not(.md-focus-container):not(pre)
+    code,
+  .on-focus-mode
+    #write
+    .md-end-block:not(.md-focus):not(.md-focus-container):not(pre)
+    tt {
+    background: var(--lb-meta-bg);
+  }
+
+  .on-focus-mode
+    #write
+    .md-end-block:not(.md-focus):not(.md-focus-container)
+    mark,
+  .on-focus-mode
+    #write
+    .md-end-block:not(.md-focus):not(.md-focus-container)
+    sup.md-footnote {
+    background: var(--lb-mute);
+  }
+
+  .on-focus-mode
+    #write
+    .md-end-block:not(.md-focus):not(.md-focus-container)
+    kbd {
+    border-color: var(--lb-border);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .on-focus-mode
+    #write
+    .md-end-block:not(.md-focus):not(.md-focus-container)
+    img {
+    opacity: 0.38;
+  }
+
+  /* 引用与 GitHub Alert。 */
+  .on-focus-mode #write blockquote:not(.md-focus-container) {
+    border-left-color: var(--lb-divider);
+  }
+
+  .on-focus-mode #write .md-alert:not(.md-focus-container) {
+    border-color: var(--lb-divider);
+    border-left-color: var(--lb-divider);
+  }
+
+  .on-focus-mode #write .md-alert:not(.md-focus-container) svg {
+    fill: currentColor !important;
+    color: var(--blur-text-color) !important;
+  }
+
+  /* 代码块、图表预览与 YAML 元数据块。 */
+  .on-focus-mode
+    #write
+    .md-fences:not(.md-fences-advanced):not(.md-focus):not(.md-focus-container) {
+    border-color: var(--lb-divider);
+  }
+
+  .on-focus-mode
+    #write
+    .md-fences:not(.md-fences-advanced):not(.md-focus):not(.md-focus-container)::before {
+    color: var(--blur-text-color);
+  }
+
+  .on-focus-mode
+    #write
+    .md-fences:not(.md-focus):not(.md-focus-container)
+    .CodeMirror-gutters {
+    border-right-color: var(--lb-divider);
+  }
+
+  .on-focus-mode
+    #write
+    .md-fences.md-focus
+    .CodeMirror-code
+    > *:not(.CodeMirror-activeline)
+    * {
+    color: var(--blur-text-color) !important;
+  }
+
+  .on-focus-mode
+    #write
+    .md-fences-advanced:not(.md-focus):not(.md-focus-container)
+    .md-diagram-panel-preview {
+    opacity: 0.4;
+  }
+
+  .on-focus-mode #write .md-meta-block:not(.md-focus) {
+    border-color: var(--lb-divider);
+    background: transparent;
+  }
+
+  /* 表格与目录卡片。 */
+  .on-focus-mode
+    #write
+    .md-table-fig:not(.md-focus-container)
+    table:not(.md-reset),
+  .on-focus-mode
+    #write
+    .md-table-fig:not(.md-focus-container)
+    th:not(.md-reset),
+  .on-focus-mode
+    #write
+    .md-table-fig:not(.md-focus-container)
+    td:not(.md-reset) {
+    border-color: var(--lb-divider);
+  }
+
+  .on-focus-mode
+    #write
+    .md-table-fig:not(.md-focus-container)
+    th:not(.md-reset) {
+    background: var(--lb-meta-bg);
+  }
+
+  .on-focus-mode #write .md-toc:not(.md-focus):not(.md-focus-container) {
+    border-color: var(--lb-divider);
+    background: transparent;
+  }
+
+  .on-focus-mode #write .md-toc:not(.md-focus):not(.md-focus-container) * {
+    color: var(--blur-text-color) !important;
+  }
 }
 
 /* ==========================================================================
