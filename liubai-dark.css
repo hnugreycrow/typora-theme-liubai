@@ -398,7 +398,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 复选框的负偏移按 18px 缩进校正，否则会悬空到列表左缘外。 */
+/* 复选框的负偏移按 18px 缩进校正，避免悬空到列表左缘外；padding-left 给复选框与首字留出呼吸感。 */
+#write .md-task-list-item {
+  padding-left: 4px;
+}
+
 #write .md-task-list-item > input {
   -webkit-appearance: none;
   appearance: none;
@@ -406,7 +410,7 @@ body {
   height: 15px;
   margin-top: 0.36em;
   margin-left: -1.125em;
-  border: 1.5px solid var(--lb-border-strong);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
   border-radius: 4px;
   background-color: var(--bg-color);
   accent-color: var(--lb-accent);
@@ -439,10 +443,33 @@ body {
   background-size: 11px 11px;
 }
 
+/* 已完成任务：仅整体退灰、不加删除线，行内代码与链接同步随正文退后。 */
 #write .md-task-list-item.task-list-done > p {
   color: var(--lb-muted);
-  text-decoration: line-through;
-  text-decoration-color: var(--lb-divider);
+  text-decoration: none;
+}
+
+#write .md-task-list-item.task-list-done > p code,
+#write .md-task-list-item.task-list-done > p tt {
+  color: inherit;
+  background: var(--lb-meta-bg);
+}
+
+#write .md-task-list-item.task-list-done > p a {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+#write .md-task-list-item.task-list-done > p mark,
+#write .md-task-list-item.task-list-done > p sup.md-footnote {
+  color: inherit;
+  background: var(--lb-meta-bg);
+}
+
+#write .md-task-list-item.task-list-done > p kbd {
+  color: inherit;
+  border-color: var(--lb-border);
+  box-shadow: none;
 }
 
 #write blockquote {
