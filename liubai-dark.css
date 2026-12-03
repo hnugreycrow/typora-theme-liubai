@@ -1321,7 +1321,8 @@ body {
   -webkit-app-region: no-drag;
   transition:
     color 0.15s ease,
-    background-color 0.15s ease;
+    background-color 0.15s ease,
+    transform 150ms ease;
 }
 
 .info-panel-tab .info-panel-tab-border {
@@ -1426,6 +1427,12 @@ body {
 .ty-show-search #info-panel-tab-search-back:hover {
   color: var(--text-color);
   background: var(--lb-sidebar-hover);
+}
+
+#info-panel-tab-file:active,
+#info-panel-tab-outline:active,
+.ty-show-search #info-panel-tab-search-back:active {
+  transform: scale(0.90);
 }
 
 .ty-show-search #info-panel-tab-search {
@@ -1674,7 +1681,14 @@ body {
   color: var(--lb-sidebar-icon);
   transition:
     color 0.15s ease,
-    opacity 0.15s ease;
+    opacity 120ms ease;
+}
+
+.file-node-content .file-node-open-state {
+  transition:
+    color 0.15s ease,
+    opacity 120ms ease,
+    transform 160ms ease-out;
 }
 
 .file-node-content:hover .file-node-icon,
@@ -1774,15 +1788,22 @@ body {
   }
 
   #file-library-tree .file-node-open-state,
-  #outline-content .outline-expander::before {
+  #file-library-tree .file-node-icon,
+  #outline-content .outline-expander::before,
+  .info-panel-tab {
     transition: none;
+  }
+
+  #info-panel-tab-file:active,
+  #info-panel-tab-outline:active,
+  .ty-show-search #info-panel-tab-search-back:active {
+    transform: none;
   }
 }
 
 .file-node-open-state {
   padding: 2px;
   margin-right: 7px;
-  transition: transform 160ms ease-out;
 }
 
 #file-library-tree
@@ -1835,9 +1856,25 @@ body {
 .file-library-node:not(.file-node-root)[data-is-directory="true"]:not(
     [data-has-sub="false"]
   )
-  > .file-node-content:hover
+  > .file-node-content
   > .file-node-open-state {
   display: inline-flex !important;
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.file-library-node:not(.file-node-root)[data-is-directory="true"]:not(
+    [data-has-sub="false"]
+  )
+  > .file-node-content:hover
+  > .file-node-open-state {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .file-library-node:not(.file-node-root)[data-is-directory="true"]:not(
@@ -1845,7 +1882,8 @@ body {
   )
   > .file-node-content:hover
   > .file-node-icon.fa-folder {
-  display: none !important;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .file-library-node:not(
@@ -1949,7 +1987,7 @@ body {
 
 /* 大纲：浮岛条目 + 层级引导线 + Lucide 折叠箭头。 */
 #outline-content {
-  padding: 4px 6px 16px;
+  padding: 4px 5px 16px 12px;
 }
 
 .outline-item {
@@ -2021,7 +2059,6 @@ body {
 
 .outline-item.outline-item-active {
   color: var(--lb-sidebar-active-text);
-  background: var(--lb-sidebar-active);
   font-weight: 600;
 }
 
