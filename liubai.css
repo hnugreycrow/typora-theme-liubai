@@ -2623,8 +2623,11 @@ footer.ty-footer {
     --lb-divider: #d7d6d1;
   }
 
+  html,
   body {
     background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   #write {

@@ -2602,67 +2602,24 @@ footer.ty-footer {
 }
 
 /* ==========================================================================
- * 09. 打印与 PDF 导出（回退纯白纸面、省墨）
+ * 09. 打印与 PDF 导出（保持深色画布，与 Typora 深色页眉页脚无缝衔接）
  * ========================================================================== */
 
 @media print {
-  :root {
-    --bg-color: #ffffff;
-    --lb-heading-color: #161616;
-    --text-color: #161616;
-    --font-color: #161616;
-    --lb-text-secondary: #52514e;
-    --lb-muted: #52514e;
-    --lb-meta-text: #6d6b67;
-    --lb-surface: #f6f6f4;
-    --lb-elevated: #ffffff;
-    --lb-mute: #f3f3f0;
-    --lb-meta-bg: #f6f6f4;
-    --lb-border: #e4e3dd;
-    --lb-border-strong: #d2d1c7;
-    --lb-divider: #d7d6d1;
-    --lb-accent: #161616;
-    --lb-accent-hover: #161616;
-    --lb-link-color: #1f5185;
-    --lb-accent-soft: rgba(22, 22, 22, 0.08);
-    --lb-link-underline: rgba(24, 79, 149, 0.34);
-    --lb-table-head-bg: #fdfdfd;
-    --lb-table-head-code-bg: rgba(11, 11, 11, 0.08);
-    --lb-table-row-hover: transparent;
-    --lb-inline-code: #161616;
-    --lb-inline-code-bg: rgba(11, 11, 11, 0.05);
-    --lb-mark-bg: rgba(22, 22, 22, 0.08);
-    --lb-mark-text: #0d366b;
-    --lb-code-bg: #f6f6f4;
-    --lb-code-text: #161616;
-    --lb-code-comment: #6d6b67;
-    --lb-code-keyword: #184f95;
-    --lb-code-operator: #8e2626;
-    --lb-code-string: #006300;
-    --lb-code-number: #ae461c;
-    --lb-code-definition: #0f7e5c;
-    --lb-code-type: #835100;
-    --lb-code-property: #5645be;
-    --lb-code-punctuation: #52514e;
-    --lb-code-gutter-border: #d2d1c7;
-    --lb-alert-note: #256abf;
-    --lb-alert-tip: #006300;
-    --lb-alert-important: #5645be;
-    --lb-alert-warning: #835100;
-    --lb-alert-caution: #a32c2c;
+  @page {
+    background: #191919;
   }
 
+  html,
   body {
-    background: #ffffff;
+    background: var(--bg-color);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   #write {
     max-width: none;
     padding: 0;
-  }
-
-  #write strong {
-    color: #1f1e1d;
   }
 
   #write h1,
@@ -2707,13 +2664,16 @@ footer.ty-footer {
     break-inside: avoid;
   }
 
+  #write img {
+    box-shadow: none;
+  }
+
   #write .md-fences:not(.md-fences-advanced),
   #write
     pre:not(.md-meta-block):not(.md-fences):not(.CodeMirror pre):not(
       .md-fences-advanced pre
     ) {
     background-image: none;
-    border-color: #d2d1c7;
     box-shadow: none;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -2725,10 +2685,6 @@ footer.ty-footer {
 
   #write .md-fences:not(.md-fences-advanced) .code-tooltip {
     display: none !important;
-  }
-
-  #write a {
-    color: #184f95;
   }
 }
 
