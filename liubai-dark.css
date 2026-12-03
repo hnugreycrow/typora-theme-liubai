@@ -69,7 +69,6 @@
   --lb-link-underline: rgba(125, 174, 232, 0.55);
 
   --lb-quote-bar: #776f71;
-  --lb-quote-bg: rgba(250, 249, 245, 0.06);
 
   --lb-table-head-bg: #282828;
   --lb-table-head-code-bg: rgba(255, 255, 255, 0.08);
@@ -444,13 +443,13 @@ body {
 }
 
 #write blockquote {
-  margin: 1rem 0;
-  padding: 0.6em 1em;
+  margin: 1.1rem 0;
+  padding: 0 0 0 1em;
   color: var(--lb-text-secondary);
-  background: var(--lb-quote-bg);
+  background: transparent;
   border: 0;
   border-left: 2px solid var(--lb-quote-bar);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0;
   font-size: inherit;
   line-height: var(--lb-leading);
 }
@@ -468,13 +467,14 @@ body {
   line-height: inherit;
 }
 
+#write blockquote p {
+  margin: 0.75em 0;
+}
+
 #write blockquote blockquote {
-  margin: 0.9em 0;
+  margin: 0.75em 0;
   padding: 0 0 0 0.9em;
-  background: transparent;
-  border: 0;
-  border-left: 2px solid var(--lb-quote-bar);
-  border-radius: 0;
+  border-left-color: var(--lb-border-strong);
 }
 
 #write hr {
