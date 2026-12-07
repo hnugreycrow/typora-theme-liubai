@@ -46,9 +46,9 @@
   --lb-tab-track: rgba(255, 255, 255, 0.06);
 
   /* 文字层级（对齐 text-primary / secondary / muted）。 */
-  --lb-heading-color: #f5f4f2;
-  --text-color: #e3e1de;
-  --font-color: #e3e1de;
+  --lb-heading-color: #f5f5f5;
+  --text-color: #e2e2e2;
+  --font-color: #e2e2e2;
   --lb-text-secondary: #beb6b8;
   --lb-muted: #9c9395;
   --lb-meta-text: #aea8aa;
@@ -74,7 +74,7 @@
   --lb-table-head-code-bg: rgba(255, 255, 255, 0.08);
   --lb-table-row-hover: rgba(255, 255, 255, 0.04);
 
-  --lb-inline-code: #e9e7e4;
+  --lb-inline-code: #e8e8e8;
   --lb-inline-code-bg: rgba(255, 255, 255, 0.05);
 
   --lb-mark-bg: rgba(74, 126, 184, 0.28);
@@ -84,7 +84,7 @@
   --lb-code-bg: #212121;
   /* 没写语言的代码块在顶栏显示的名字；英文界面可改成 "Code block"。 */
   --lb-code-label: "代码块";
-  --lb-code-text: #e6e4e1;
+  --lb-code-text: #e5e5e5;
   --lb-code-comment: #a8a2a4;
   --lb-code-keyword: #6da7ec;
   --lb-code-operator: #ec835a;
