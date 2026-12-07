@@ -46,12 +46,12 @@
   --lb-tab-track: rgba(255, 255, 255, 0.06);
 
   /* 文字层级（对齐 text-primary / secondary / muted）。 */
-  --lb-heading-color: #fdfdfd;
-  --text-color: #fdfdfd;
-  --font-color: #fdfdfd;
+  --lb-heading-color: #f5f4f2;
+  --text-color: #e3e1de;
+  --font-color: #e3e1de;
   --lb-text-secondary: #beb6b8;
   --lb-muted: #9c9395;
-  --lb-meta-text: #a09a9c;
+  --lb-meta-text: #aea8aa;
 
   --lb-border: rgba(255, 255, 255, 0.09);
   --lb-border-strong: rgba(255, 255, 255, 0.18);
@@ -74,7 +74,7 @@
   --lb-table-head-code-bg: rgba(255, 255, 255, 0.08);
   --lb-table-row-hover: rgba(255, 255, 255, 0.04);
 
-  --lb-inline-code: #fdfdfd;
+  --lb-inline-code: #e9e7e4;
   --lb-inline-code-bg: rgba(255, 255, 255, 0.05);
 
   --lb-mark-bg: rgba(74, 126, 184, 0.28);
@@ -84,8 +84,8 @@
   --lb-code-bg: #212121;
   /* 没写语言的代码块在顶栏显示的名字；英文界面可改成 "Code block"。 */
   --lb-code-label: "代码块";
-  --lb-code-text: #fdfdfd;
-  --lb-code-comment: #9c9395;
+  --lb-code-text: #e6e4e1;
+  --lb-code-comment: #a8a2a4;
   --lb-code-keyword: #6da7ec;
   --lb-code-operator: #ec835a;
   --lb-code-string: #55bf50;
@@ -335,7 +335,14 @@ body {
 
 #write strong {
   font-weight: 600;
-  }
+  color: var(--lb-heading-color);
+}
+
+#write h5 strong,
+#write h6 strong,
+#write del strong {
+  color: inherit;
+}
 
 #write em {
   font-style: italic;
@@ -455,6 +462,10 @@ body {
   background: var(--lb-meta-bg);
 }
 
+#write .md-task-list-item.task-list-done > p strong {
+  color: inherit;
+}
+
 #write .md-task-list-item.task-list-done > p a {
   color: inherit;
   text-decoration-color: currentColor;
@@ -499,6 +510,10 @@ body {
 
 #write blockquote p {
   margin: 0.75em 0;
+}
+
+#write blockquote strong {
+  color: var(--text-color);
 }
 
 #write blockquote blockquote {
@@ -2338,8 +2353,7 @@ footer.ty-footer,
   color: var(--lb-sidebar-muted);
   font-family: var(--lb-font-sans);
   font-size: 11.5px;
-  opacity: 0.7;
-  transition: opacity 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 #ty-sidebar-footer .sidebar-footer-item:hover {
@@ -2348,7 +2362,6 @@ footer.ty-footer,
 
 footer.ty-footer:hover,
 #footer-word-count:hover {
-  opacity: 1;
   color: var(--text-color);
 }
 
