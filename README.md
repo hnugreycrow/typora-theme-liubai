@@ -36,6 +36,7 @@ Typora/themes/
     ├── JetBrainsMonoVariable.woff2
     ├── JetBrainsMonoItalicVariable.woff2
     ├── NotoSerifVariable.woff2
+    ├── NotoSerifItalicVariable.woff2
     └── OFL.txt
 ```
 
@@ -46,9 +47,9 @@ Typora/themes/
 | 文件 | 字体 | 来源 |
 | --- | --- | --- |
 | `JetBrainsMonoVariable.woff2` / `...ItalicVariable.woff2` | JetBrains Mono | <https://github.com/JetBrains/JetBrainsMono> |
-| `NotoSerifVariable.woff2` | Noto Serif（仅拉丁/希腊/西里尔） | <https://github.com/notofonts/latin-greek-cyrillic> |
+| `NotoSerifVariable.woff2` / `...ItalicVariable.woff2` | Noto Serif（仅拉丁/希腊/西里尔） | <https://github.com/notofonts/latin-greek-cyrillic> |
 
-三套字体均以 [SIL Open Font License 1.1](liubai/OFL.txt) 授权，可自由使用、修改与再分发（含商用），要求随附版权声明与本许可、不得单独售卖字体本身。中文不随包，仍由系统字体（思源黑体 / 苹方 / 雅黑）提供。
+两套字体（共 4 个文件）均以 [SIL Open Font License 1.1](liubai/OFL.txt) 授权，可自由使用、修改与再分发（含商用），要求随附版权声明与本许可、不得单独售卖字体本身。中文不随包，仍由系统字体（思源黑体 / 苹方 / 雅黑）提供。
 
 ## 许可
 

@@ -35,6 +35,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Noto Serif";
+  src: url("./liubai/NotoSerifItalicVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   /* Mermaid 图表随主题切换。 */
   --mermaid-theme: default;
