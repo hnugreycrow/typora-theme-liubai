@@ -79,11 +79,11 @@
   --lb-quote-bar: #776f71;
 
   --lb-table-head-bg: #282828;
-  --lb-table-head-code-bg: rgba(255, 255, 255, 0.08);
+  --lb-table-head-code-bg: rgba(255, 255, 255, 0.11);
   --lb-table-row-hover: rgba(255, 255, 255, 0.04);
 
-  --lb-inline-code: #e8e8e8;
-  --lb-inline-code-bg: rgba(255, 255, 255, 0.05);
+  --lb-inline-code: #efefef;
+  --lb-inline-code-bg: rgba(255, 255, 255, 0.08);
 
   --lb-mark-bg: rgba(74, 126, 184, 0.28);
   --lb-mark-text: #dbeafe;
@@ -1008,17 +1008,32 @@ body {
 #write code,
 #write tt {
   font-family: var(--monospace);
-  font-size: 0.9em;
-  font-weight: 400;
+  font-size: 0.86em;
+  font-weight: inherit;
   color: var(--lb-inline-code);
   background: var(--lb-inline-code-bg);
   border: 0;
-  padding: 1px 4px;
+  padding: 0.12em 0.36em;
   border-radius: 4px;
 }
 
-#write a code {
-  color: var(--lb-link-color);
+#write blockquote code,
+#write blockquote tt {
+  color: var(--text-color);
+}
+
+#write h5 code,
+#write h5 tt,
+#write h6 code,
+#write h6 tt,
+#write del code,
+#write del tt {
+  color: inherit;
+}
+
+#write a code,
+#write a tt {
+  color: inherit;
 }
 
 /* 围栏代码块：暗炭扁平卡片，只留细边框。 */
