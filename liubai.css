@@ -177,7 +177,10 @@
   --lb-sidebar-faint: #6b6664;
   --lb-sidebar-icon: #7a7571;
   --lb-sidebar-hover: rgba(28, 25, 23, 0.048);
-  --lb-sidebar-active: rgba(28, 25, 23, 0.088);
+  --lb-sidebar-active: rgba(28, 25, 23, 0.068);
+  --lb-sidebar-active-border: rgba(28, 25, 23, 0.115);
+  --lb-sidebar-active-border-top: var(--lb-sidebar-active-border);
+  --lb-sidebar-active-shadow: none;
   --lb-sidebar-active-text: #161616;
   --lb-sidebar-guide: rgba(28, 25, 23, 0.08);
 
@@ -1498,9 +1501,11 @@ body {
   height: 28px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: 0;
+  box-sizing: border-box;
+  border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
+  background-clip: padding-box;
   color: var(--lb-sidebar-muted);
   font-size: 13px;
   font-weight: 500;
@@ -1514,6 +1519,8 @@ body {
   transition:
     color 0.15s ease,
     background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
     transform 150ms ease;
 }
 
@@ -1597,13 +1604,17 @@ body {
 .active-tab-outline #info-panel-tab-outline {
   color: var(--lb-sidebar-active-text);
   background: var(--lb-sidebar-active);
-  box-shadow: none;
+  border-color: var(--lb-sidebar-active-border);
+  border-top-color: var(--lb-sidebar-active-border-top);
+  box-shadow: var(--lb-sidebar-active-shadow);
 }
 
 .active-tab-files #info-panel-tab-file:hover,
 .active-tab-outline #info-panel-tab-outline:hover {
   color: var(--lb-sidebar-active-text);
   background: var(--lb-sidebar-active);
+  border-color: var(--lb-sidebar-active-border);
+  border-top-color: var(--lb-sidebar-active-border-top);
 }
 
 .ty-show-search #info-panel-tab-search-back {
@@ -1697,6 +1708,7 @@ body {
   position: relative;
   border: 1px solid transparent;
   border-bottom: 1px solid transparent;
+  background-clip: padding-box;
   color: var(--lb-sidebar-text);
   border-radius: 8px;
   margin: 4px 8px;
@@ -1713,9 +1725,10 @@ body {
 
 .file-list-item.active {
   background: var(--lb-sidebar-active);
-  border-color: var(--lb-border);
+  border-color: var(--lb-sidebar-active-border);
+  border-top-color: var(--lb-sidebar-active-border-top);
   color: var(--lb-sidebar-active-text);
-  box-shadow: 0 1px 2px rgba(11, 11, 11, 0.06);
+  box-shadow: var(--lb-sidebar-active-shadow);
 }
 
 .file-list-item.active:hover {
@@ -1823,13 +1836,18 @@ body {
   width: auto;
   height: 28px;
   margin-top: 1px;
+  box-sizing: border-box;
   border-radius: 7px;
-  border: none !important;
+  border: 1px solid transparent !important;
+  background-clip: padding-box;
   box-shadow: none !important;
   background: transparent;
   pointer-events: none;
   z-index: 0;
-  transition: background-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .file-node-content {
@@ -2130,6 +2148,9 @@ body {
 
 .file-library-node.file-library-file-node.active > .file-node-background {
   background: var(--lb-sidebar-active);
+  border: 1px solid var(--lb-sidebar-active-border) !important;
+  border-top-color: var(--lb-sidebar-active-border-top) !important;
+  box-shadow: var(--lb-sidebar-active-shadow) !important;
 }
 
 .file-tree-node > .file-node-content:hover {
@@ -2140,7 +2161,6 @@ body {
 .file-library-node.file-library-file-node.active > .file-node-content {
   background: transparent;
   color: var(--lb-sidebar-active-text);
-  font-weight: 500;
 }
 
 .file-library-node.file-library-file-node.active
