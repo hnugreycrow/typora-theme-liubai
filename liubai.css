@@ -1449,14 +1449,18 @@ body {
   height: 40px !important;
   min-height: 40px !important;
   margin: 0 !important;
-  padding: 6px 8px !important;
+  padding: 8px 8px 4px !important;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--lb-divider);
   border-radius: 0;
   box-sizing: border-box;
   -webkit-app-region: no-drag;
   overflow: visible;
+}
+
+/* 原生窗口下内容区紧贴 40px 顶栏，消除原生更大 top 带来的多余留白。 */
+.native-window .sidebar-content {
+  top: 40px;
 }
 
 .info-panel-tab-wrapper > div[style*="flex"] {
@@ -1567,8 +1571,8 @@ body {
 .ty-show-search #info-panel-tab-search-back::before {
   content: "";
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   background-color: currentColor;
   -webkit-mask-position: center;
   mask-position: center;
@@ -2199,7 +2203,7 @@ body {
 
 /* 大纲：浮岛条目 + 层级引导线 + Lucide 折叠箭头。 */
 #outline-content {
-  padding: 4px 5px 16px 12px;
+  padding: 8px 5px 16px 12px;
 }
 
 .outline-item {
