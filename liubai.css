@@ -2496,10 +2496,6 @@ footer.ty-footer {
 .ty-editor-toolbar {
   background: var(--lb-elevated);
   color: var(--text-color);
-  border: 1px solid var(--lb-border);
-  border-radius: 14px;
-  box-shadow: var(--lb-shadow-md);
-  filter: none;
 }
 
 .ty-editor-toolbar-btn {
