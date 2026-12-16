@@ -35,8 +35,8 @@ Typora/themes/
 └── liubai/                          # 可选：随附字体（不放也可正常使用）
     ├── JetBrainsMonoVariable.woff2
     ├── JetBrainsMonoItalicVariable.woff2
-    ├── NotoSerifVariable.woff2
-    ├── NotoSerifItalicVariable.woff2
+    ├── LiterataVariable.woff2
+    ├── LiterataItalicVariable.woff2
     └── OFL.txt
 ```
 
@@ -49,7 +49,7 @@ Typora/themes/
 | 文件 | 用途 | 来源 |
 | --- | --- | --- |
 | `JetBrainsMonoVariable.woff2` / `...ItalicVariable.woff2` | 代码块与行内代码（JetBrains Mono） | <https://github.com/JetBrains/JetBrainsMono> |
-| `NotoSerifVariable.woff2` / `...ItalicVariable.woff2` | 正文与标题西文（Noto Serif，仅拉丁/希腊/西里尔） | <https://github.com/notofonts/latin-greek-cyrillic> |
+| `LiterataVariable.woff2` / `...ItalicVariable.woff2` | 正文与标题西文首选（Literata，拉丁基础子集） | <https://github.com/googlefonts/literata> |
 
 两套字体（共 4 个文件）均以 [SIL Open Font License 1.1](liubai/OFL.txt) 授权，可自由使用、修改与再分发（含商用），要求随附版权声明与本许可、不得单独售卖字体本身。中文不随包，仍由系统字体（思源黑体 / 苹方 / 雅黑）提供。
 

@@ -25,17 +25,17 @@
 }
 
 @font-face {
-  font-family: "Noto Serif";
-  src: url("./liubai/NotoSerifVariable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Literata";
+  src: url("./liubai/LiterataVariable.woff2") format("woff2");
+  font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Noto Serif";
-  src: url("./liubai/NotoSerifItalicVariable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Literata";
+  src: url("./liubai/LiterataItalicVariable.woff2") format("woff2");
+  font-weight: 200 900;
   font-style: italic;
   font-display: swap;
 }
@@ -149,16 +149,15 @@
   --lb-h3-gap: 1.5rem;
 
   --lb-font-serif:
-    "Newsreader", "Source Serif 4", Charter, Georgia, "Source Han Serif SC",
-    "Noto Serif SC", "Songti SC", "STSong", serif;
+    "Newsreader", "Source Serif 4", "Source Han Serif SC", "Songti SC", "STSong",
+    serif;
   --lb-font-sans:
     "Inter", "Segoe UI", "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
     "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui,
     sans-serif;
-  /* 正文西文用 Noto Serif，中文回退系统黑体。 */
   --lb-body-font:
-    "Noto Serif", "Segoe UI", "Noto Sans SC", "Source Han Sans SC",
-    "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    "Literata", "Segoe UI", "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
+    "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
   /* 标题默认与正文同字体，只靠字号与字重分层；想回无衬线改成 var(--lb-font-sans)。 */
   --lb-heading-font: var(--lb-body-font);
   --monospace:
