@@ -21,18 +21,18 @@
 
 ## 安装
 
-1. 下载 `liubai.css`、`liubai-dark.css`，以及整个 `liubai/` 字体目录
+1. 下载 `liubai.css`、`liubai-dark.css`（可按需只选其一）；如需随附字体，一并下载 `liubai/` 目录（可选）
 2. 打开 Typora：**文件 → 偏好设置 → 外观 → 打开主题文件夹**
-3. 把两个 CSS 与 `liubai/` 一起放进该目录（`liubai/` 必须与 CSS 同层）
+3. 将 CSS 文件放入该目录；若使用随附字体，把整个 `liubai/` 目录放在与 CSS 同层的位置
 4. 重启 Typora，在主题菜单中选择 **Liubai** 或 **Liubai Dark**
 
-安装后的目录结构：
+完整目录结构：
 
 ```text
 Typora/themes/
 ├── liubai.css
 ├── liubai-dark.css
-└── liubai/
+└── liubai/                          # 可选：随附字体（不放也可正常使用）
     ├── JetBrainsMonoVariable.woff2
     ├── JetBrainsMonoItalicVariable.woff2
     ├── NotoSerifVariable.woff2
@@ -40,14 +40,16 @@ Typora/themes/
     └── OFL.txt
 ```
 
-> `@font-face` 使用 `./liubai/...` 相对路径。只复制 CSS 而不带 `liubai/` 不会报错，但代码与正文西文会静默回退到系统字体。
+> 随附字体为**可选项**。不放置 `liubai/` 不会影响主题使用，正文西文与代码会自动回退到系统字体（如 Segoe UI、Cascadia Code / Consolas 等）；放置 `liubai/` 可获得与预览图一致的排版效果（需保持与 CSS 同层，因为 `@font-face` 使用 `./liubai/...` 相对路径）。
 
-## 字体
+## 字体（可选）
 
-| 文件 | 字体 | 来源 |
+主题内置了两套可选的本地字体包，开箱即用、不依赖系统安装；如果不希望额外复制字体文件，直接省略整个 `liubai/` 目录即可（也可按需只保留其中一套）。
+
+| 文件 | 用途 | 来源 |
 | --- | --- | --- |
-| `JetBrainsMonoVariable.woff2` / `...ItalicVariable.woff2` | JetBrains Mono | <https://github.com/JetBrains/JetBrainsMono> |
-| `NotoSerifVariable.woff2` / `...ItalicVariable.woff2` | Noto Serif（仅拉丁/希腊/西里尔） | <https://github.com/notofonts/latin-greek-cyrillic> |
+| `JetBrainsMonoVariable.woff2` / `...ItalicVariable.woff2` | 代码块与行内代码（JetBrains Mono） | <https://github.com/JetBrains/JetBrainsMono> |
+| `NotoSerifVariable.woff2` / `...ItalicVariable.woff2` | 正文与标题西文（Noto Serif，仅拉丁/希腊/西里尔） | <https://github.com/notofonts/latin-greek-cyrillic> |
 
 两套字体（共 4 个文件）均以 [SIL Open Font License 1.1](liubai/OFL.txt) 授权，可自由使用、修改与再分发（含商用），要求随附版权声明与本许可、不得单独售卖字体本身。中文不随包，仍由系统字体（思源黑体 / 苹方 / 雅黑）提供。
 
