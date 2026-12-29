@@ -155,6 +155,11 @@
     "Inter", "Segoe UI", "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
     "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui,
     sans-serif;
+  /* 侧栏 UI 优先走系统原生界面字体，避免 Windows 小字号下中文笔画偏粗。 */
+  --lb-sidebar-font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui,
+    sans-serif;
   --lb-body-font:
     "Literata", "Segoe UI", "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
     "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
@@ -164,10 +169,10 @@
     "JetBrains Mono", "Cascadia Code", "Cascadia Mono", Consolas,
     "Noto Sans Mono CJK SC", "Noto Sans SC", "Microsoft YaHei", monospace;
 
-  /* 侧栏变量：文件夹与图标退半阶，文章为主体，当前项是暗灰胶囊。 */
-  --lb-sidebar-text: #d6d3cf;
-  --lb-sidebar-folder: #bfbcb7;
-  --lb-sidebar-root: #a6a29e;
+  /* 侧栏变量：目录与箭头退半阶，文章为主体，当前项是暗灰胶囊。 */
+  --lb-sidebar-text: #c9c6c2;
+  --lb-sidebar-folder: #b5b2ad;
+  --lb-sidebar-root: #9f9b97;
   --lb-sidebar-muted: #9c9395;
   --lb-sidebar-faint: #8f8a87;
   --lb-sidebar-icon: #98938f;
@@ -176,13 +181,10 @@
   --lb-sidebar-active-border: rgba(255, 255, 255, 0.09);
   --lb-sidebar-active-border-top: rgba(255, 255, 255, 0.11);
   --lb-sidebar-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --lb-sidebar-active-text: #fdfdfd;
+  --lb-sidebar-active-text: #efefef;
   --lb-sidebar-guide: rgba(255, 255, 255, 0.09);
 
-  /* 侧栏 Lucide 风格线性 SVG 图标掩码（文件树 1.5px，顶栏 1.65px）。 */
-  --lb-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
-  --lb-icon-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
-  --lb-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+  /* 侧栏 Lucide 风格线性 SVG 图标掩码（折叠箭头 1.75px，顶栏 1.65px）。 */
   --lb-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
   --lb-icon-tab-files: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5h15a2.5 2.5 0 0 0 2.5-2.5V9.5A2.5 2.5 0 0 0 19.5 7h-7.1a2 2 0 0 1-1.6-.8l-.75-1A2 2 0 0 0 8.45 4.4H4.5A2.5 2.5 0 0 0 2 6.9V17a2.5 2.5 0 0 0 2.5 2.5Z'/%3E%3Cpath d='M2 10.5h20'/%3E%3C/svg%3E");
   --lb-icon-tab-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h16'/%3E%3Cpath d='M9 12h11'/%3E%3Cpath d='M9 17.5h8'/%3E%3Ccircle cx='5' cy='12' r='1.1' fill='white' stroke='none'/%3E%3Ccircle cx='5' cy='17.5' r='1.1' fill='white' stroke='none'/%3E%3C/svg%3E");
@@ -1471,9 +1473,9 @@ body {
   border-right: 1px solid var(--lb-border);
   box-shadow: none;
   color: var(--lb-sidebar-text);
-  font-family: var(--lb-font-sans);
-  font-size: 14px;
-  font-weight: 500;
+  font-family: var(--lb-sidebar-font);
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.5;
 }
 
@@ -1718,7 +1720,7 @@ body {
   color: var(--text-color);
   border: 1px solid var(--lb-border-strong);
   border-radius: 6px;
-  font-family: var(--lb-font-sans);
+  font-family: var(--lb-sidebar-font);
   font-size: 12px;
   box-sizing: border-box;
   outline: none;
@@ -1787,7 +1789,7 @@ body {
 .file-list-item-file-name {
   color: var(--lb-sidebar-text);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 13px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -1904,7 +1906,7 @@ body {
   min-width: 0;
   overflow: hidden;
   color: var(--lb-sidebar-text);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   border-radius: 7px;
@@ -1927,77 +1929,46 @@ body {
   color: var(--text-color);
 }
 
-.file-node-content .file-node-icon,
+/* 文件树极简模式：隐藏文件/文件夹图标，目录常驻折叠箭头，文件留出同宽缩进使文字垂直对齐。 */
+#file-library-tree .file-node-icon {
+  display: none !important;
+}
+
+#file-library-tree
+  .file-library-node:not(.file-node-root)[data-is-directory="false"]
+  > .file-node-content {
+  padding-left: 28px;
+}
+
 .file-node-content .file-node-open-state {
   flex: 0 0 auto;
-  margin-right: 7px;
-  font-size: 16px;
   color: var(--lb-sidebar-icon);
   transition:
     color 0.15s ease,
-    opacity 120ms ease;
-}
-
-.file-node-content .file-node-open-state {
-  transition:
-    color 0.15s ease,
-    opacity 120ms ease,
+    opacity 0.15s ease,
     transform 160ms ease-out;
 }
 
-.file-node-content:hover .file-node-icon,
 .file-node-content:hover .file-node-open-state {
   color: var(--lb-sidebar-text);
   opacity: 1;
 }
 
 #file-library-tree .fa-caret-down:before,
-#file-library-tree .fa-caret-right:before,
-#file-library-tree .file-node-icon.fa-folder:before,
-#file-library-tree .file-node-icon.fa-file-text-o:before,
-#file-library-tree .file-node-icon.fa-file-o:before {
+#file-library-tree .fa-caret-right:before {
   content: "" !important;
-  display: inline-block;
-  width: 16px;
-  height: 16px;
+  display: block;
+  width: 12px;
+  height: 12px;
   background-color: currentColor;
+  -webkit-mask-image: var(--lb-icon-chevron);
+  mask-image: var(--lb-icon-chevron);
   -webkit-mask-position: center;
   mask-position: center;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: contain;
   mask-size: contain;
-}
-
-#file-library-tree .fa-caret-down:before,
-#file-library-tree .fa-caret-right:before {
-  width: 13px;
-  height: 13px;
-  -webkit-mask-image: var(--lb-icon-chevron);
-  mask-image: var(--lb-icon-chevron);
-}
-
-#file-library-tree .file-node-icon.fa-folder:before {
-  -webkit-mask-image: var(--lb-icon-folder);
-  mask-image: var(--lb-icon-folder);
-}
-
-#file-library-tree
-  .file-node-expanded
-  > .file-node-content
-  .file-node-icon.fa-folder:before {
-  -webkit-mask-image: var(--lb-icon-folder-open);
-  mask-image: var(--lb-icon-folder-open);
-}
-
-#file-library-tree .file-node-icon.fa-file-text-o:before,
-#file-library-tree .file-node-icon.fa-file-o:before {
-  -webkit-mask-image: var(--lb-icon-file);
-  mask-image: var(--lb-icon-file);
-}
-
-.file-node-expanded > .file-node-content .fa-caret-down {
-  margin-left: 0;
 }
 
 @keyframes liubai-tree-content-in {
@@ -2042,7 +2013,6 @@ body {
   }
 
   #file-library-tree .file-node-open-state,
-  #file-library-tree .file-node-icon,
   #outline-content .outline-expander::before,
   .info-panel-tab {
     transition: none;
@@ -2055,29 +2025,30 @@ body {
   }
 }
 
-.file-node-open-state {
-  padding: 2px;
-  margin-right: 7px;
-}
-
 #file-library-tree
   .file-node-expanded
   > .file-node-content
-  .file-node-open-state {
+  > .file-node-open-state {
   transform: rotate(90deg);
 }
 
 .file-library-node.file-library-file-node
   > .file-node-content
+  > .file-node-open-state,
+.file-library-node.file-node-root
+  > .file-node-content
+  > .file-node-open-state,
+.file-library-node:not(.file-node-root)[data-is-directory="true"][data-has-sub="false"]
+  > .file-node-content
   > .file-node-open-state {
   display: none !important;
 }
 
-/* 目录图标与展开箭头共用 16px 槽位，悬停平滑切换且文字不晃动。 */
-.file-library-node[data-is-directory="true"]
+.file-library-node:not(.file-node-root)[data-is-directory="true"]:not(
+    [data-has-sub="false"]
+  )
   > .file-node-content
-  > .file-node-open-state,
-.file-library-node > .file-node-content > .file-node-icon {
+  > .file-node-open-state {
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
@@ -2086,58 +2057,35 @@ body {
   min-width: 16px !important;
   max-width: 16px !important;
   height: 16px;
-  margin-right: 7px;
+  margin: 0 4px 0 0 !important;
   padding: 0 !important;
   box-sizing: border-box;
   line-height: 1;
-  text-align: center;
+  opacity: 0.72;
 }
 
-.file-library-node[data-is-directory="true"]
+#file-library-tree .file-node-open-state .fa {
+  position: static !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  margin: 0 !important;
+  line-height: 1;
+}
+
+#file-library-tree
+  .file-tree-node:not(.file-node-expanded)
   > .file-node-content
   > .file-node-open-state
-  .fa {
-  line-height: 1;
-  vertical-align: middle;
-}
-
-.file-library-node[data-is-directory="true"]
+  .fa-caret-down,
+#file-library-tree
+  .file-tree-node.file-node-expanded
   > .file-node-content
-  > .file-node-open-state {
+  > .file-node-open-state
+  .fa-caret-right {
   display: none !important;
-}
-
-.file-library-node:not(.file-node-root)[data-is-directory="true"]:not(
-    [data-has-sub="false"]
-  )
-  > .file-node-content
-  > .file-node-open-state {
-  display: inline-flex !important;
-  position: absolute;
-  left: 8px;
-  top: 0;
-  bottom: 0;
-  margin: auto 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.file-library-node:not(.file-node-root)[data-is-directory="true"]:not(
-    [data-has-sub="false"]
-  )
-  > .file-node-content:hover
-  > .file-node-open-state {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.file-library-node:not(.file-node-root)[data-is-directory="true"]:not(
-    [data-has-sub="false"]
-  )
-  > .file-node-content:hover
-  > .file-node-icon.fa-folder {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .file-library-node:not(
@@ -2145,6 +2093,28 @@ body {
   )[data-is-directory="true"][data-has-sub="false"]
   > .file-node-content {
   opacity: 0.48;
+}
+
+/* 空目录仍保留极淡的折叠箭头，既明确目录身份又与非空目录区分。 */
+#file-library-tree
+  .file-library-node:not(.file-node-root)[data-is-directory="true"][data-has-sub="false"]
+  > .file-node-content::before {
+  content: "";
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  background-color: var(--lb-sidebar-icon);
+  opacity: 0.72;
+  -webkit-mask-image: var(--lb-icon-chevron);
+  mask-image: var(--lb-icon-chevron);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 12px 12px;
+  mask-size: 12px 12px;
 }
 
 /* 长文件名单行省略，隐藏 .md/.markdown 后缀。 */
@@ -2202,16 +2172,13 @@ body {
   color: var(--text-color);
 }
 
-.file-library-node.file-library-file-node.active > .file-node-content {
-  background: transparent;
-  color: var(--lb-sidebar-active-text);
-}
-
+.file-library-node.file-library-file-node.active > .file-node-content,
 .file-library-node.file-library-file-node.active
   > .file-node-content
-  .file-node-icon {
+  > .file-node-title {
+  background: transparent;
   color: var(--lb-sidebar-active-text);
-  opacity: 1;
+  font-weight: 400;
 }
 
 .file-library-node.file-library-file-node.active > .file-node-content:hover {
@@ -2222,18 +2189,11 @@ body {
   height: auto;
   min-height: 0;
   color: var(--lb-sidebar-root);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.01em;
   margin: 2px 0 4px;
   padding: 6px 8px 4px;
-}
-
-#file-library-tree
-  > .file-tree-node.file-node-root
-  > .file-node-content
-  > .file-node-icon {
-  display: none !important;
 }
 
 #file-library-tree > .file-tree-node.file-node-root > .file-node-content:hover {
@@ -2249,7 +2209,8 @@ body {
 .outline-item {
   position: relative;
   color: var(--lb-sidebar-text);
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.5;
   border-radius: 7px;
   margin: 1px 2px;
@@ -2271,7 +2232,7 @@ body {
 }
 
 .outline-h1 > .outline-item {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--lb-sidebar-text);
 }
@@ -2281,7 +2242,7 @@ body {
 }
 
 .outline-h2 > .outline-item {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--lb-sidebar-text);
 }
@@ -2291,7 +2252,7 @@ body {
 }
 
 .outline-h3 > .outline-item {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 400;
   color: var(--lb-sidebar-folder);
 }
@@ -2299,7 +2260,7 @@ body {
 .outline-h4 > .outline-item,
 .outline-h5 > .outline-item,
 .outline-h6 > .outline-item {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 400;
   color: var(--lb-sidebar-faint);
 }
@@ -2315,7 +2276,7 @@ body {
 
 .outline-item.outline-item-active {
   color: var(--lb-sidebar-active-text);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .outline-item.outline-item-active:hover {
@@ -2382,14 +2343,14 @@ body {
 .sidebar-footer {
   border-top: 1px solid var(--lb-border);
   background: var(--side-bar-bg-color);
-  font-family: var(--lb-font-sans);
+  font-family: var(--lb-sidebar-font);
 }
 
 /* 侧栏 footer 的显隐交给 Typora（hover 时 0 → 1），这里只负责颜色，
  * 否则会盖过 .use-file-tree-style .sidebar-footer-item 的隐藏规则。 */
 #ty-sidebar-footer .sidebar-footer-item {
   color: var(--lb-sidebar-muted);
-  font-family: var(--lb-font-sans);
+  font-family: var(--lb-sidebar-font);
   font-size: 11.5px;
   transition: color 0.15s ease;
 }
