@@ -695,13 +695,28 @@ body {
   color: var(--lb-accent);
 }
 
-/* GitHub Alert（> [!NOTE] 等）：语义竖条只留在提示块。 */
+/* GitHub Alert（> [!NOTE] 等）：纯左语义竖条，无外框与底色。 */
 #write .md-alert {
-  border: 1px solid var(--lb-border);
-  border-left-width: 3px;
-  border-radius: 10px;
-  background: var(--lb-surface);
+  margin: 1.1rem 0;
+  padding: 0.1em 0 0.1em 1em;
+  border: 0;
+  border-left: 3px solid var(--lb-border-strong);
+  border-radius: 0;
+  background: transparent;
   font-family: var(--lb-body-font);
+  line-height: var(--lb-leading);
+}
+
+#write .md-alert p {
+  margin: 0.55em 0;
+}
+
+#write .md-alert > :first-child {
+  margin-top: 0;
+}
+
+#write .md-alert > :last-child {
+  margin-bottom: 0;
 }
 
 #write .md-alert.md-alert-note {
@@ -838,7 +853,6 @@ body {
   }
 
   .on-focus-mode #write .md-alert:not(.md-focus-container) {
-    border-color: var(--lb-divider);
     border-left-color: var(--lb-divider);
   }
 
