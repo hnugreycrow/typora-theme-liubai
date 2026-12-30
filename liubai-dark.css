@@ -57,7 +57,7 @@
   --lb-heading-color: #f5f5f5;
   --text-color: #d0d0d0;
   --font-color: #d0d0d0;
-  --lb-text-secondary: #beb6b8;
+  --lb-text-secondary: #b2acad;
   --lb-muted: #9c9395;
   --lb-meta-text: #aea8aa;
 
@@ -77,6 +77,7 @@
   --lb-link-underline: rgba(125, 174, 232, 0.55);
 
   --lb-quote-bar: #776f71;
+  --lb-quote-text: #aba6a8;
 
   --lb-table-head-bg: #282828;
   --lb-table-head-code-bg: rgba(255, 255, 255, 0.11);
@@ -487,7 +488,7 @@ body {
 #write blockquote {
   margin: 1.1rem 0;
   padding: 0 0 0 1em;
-  color: var(--lb-text-secondary);
+  color: var(--lb-quote-text);
   background: transparent;
   border: 0;
   border-left: 2px solid var(--lb-quote-bar);

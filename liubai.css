@@ -80,6 +80,7 @@
   --lb-link-underline: rgba(31, 81, 133, 0.52);
 
   --lb-quote-bar: #b2acae;
+  --lb-quote-text: #555153;
 
   --lb-table-head-bg: #f4f4f4;
   --lb-table-head-code-bg: rgba(22, 22, 22, 0.06);
@@ -491,7 +492,7 @@ body {
 #write blockquote {
   margin: 1.1rem 0;
   padding: 0 0 0 1em;
-  color: var(--lb-text-secondary);
+  color: var(--lb-quote-text);
   background: transparent;
   border: 0;
   border-left: 2px solid var(--lb-quote-bar);
