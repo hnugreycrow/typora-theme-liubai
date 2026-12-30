@@ -2240,91 +2240,165 @@ body {
   color: var(--lb-sidebar-root);
 }
 
-/* 大纲：浮岛条目 + 层级引导线 + Lucide 折叠箭头。 */
+/* 大纲：浮岛条目 + 层级引导线 + Lucide 折叠箭头。
+ * 取消 Typora 原生 .outline-h1~h6 逐级叠加的 padding-left，统一由 .outline-children
+ * 负责每层缩进，确保引导线精确对准父级折叠箭头中心（不可折叠模式下对齐父级文字左侧）。 */
 #outline-content {
-  padding: 8px 5px 16px 12px;
+  padding: 8px 8px 16px 5px;
 }
 
-.outline-item {
+#outline-content .outline-item-wrapper {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+#outline-content .outline-item {
   position: relative;
+  display: flex;
+  align-items: flex-start;
   color: var(--lb-sidebar-text);
   font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
   border-radius: 7px;
-  margin: 1px 2px;
-  padding-top: 4px;
-  padding-right: 8px;
-  padding-bottom: 4px;
+  margin: 1px 0 1px 3px;
+  padding: 4px 8px 4px 5px;
   transition:
     background-color 0.15s ease,
     color 0.15s ease;
 }
 
-.outline-item:hover {
+#outline-content .outline-h1 > .outline-item,
+#outline-content .outline-h2 > .outline-item,
+#outline-content .outline-h3 > .outline-item,
+#outline-content .outline-h4 > .outline-item,
+#outline-content .outline-h5 > .outline-item,
+#outline-content .outline-h6 > .outline-item {
+  padding-left: 5px;
+}
+
+#outline-content.no-collapse-outline .outline-item,
+.no-collapse-outline #outline-content .outline-item,
+#outline-content.no-collapse-outline .outline-h1 > .outline-item,
+#outline-content.no-collapse-outline .outline-h2 > .outline-item,
+#outline-content.no-collapse-outline .outline-h3 > .outline-item,
+#outline-content.no-collapse-outline .outline-h4 > .outline-item,
+#outline-content.no-collapse-outline .outline-h5 > .outline-item,
+#outline-content.no-collapse-outline .outline-h6 > .outline-item,
+.no-collapse-outline #outline-content .outline-h1 > .outline-item,
+.no-collapse-outline #outline-content .outline-h2 > .outline-item,
+.no-collapse-outline #outline-content .outline-h3 > .outline-item,
+.no-collapse-outline #outline-content .outline-h4 > .outline-item,
+.no-collapse-outline #outline-content .outline-h5 > .outline-item,
+.no-collapse-outline #outline-content .outline-h6 > .outline-item {
+  padding-left: 9px;
+}
+
+#outline-content .outline-item:hover {
   background: var(--lb-sidebar-hover);
   color: var(--text-color);
-  margin-left: 2px;
-  margin-right: 2px;
+  margin-left: 3px;
+  margin-right: 0;
   border-left: 0;
   border-right: 0;
 }
 
-.outline-h1 > .outline-item {
+#outline-content .outline-h1 > .outline-item {
   font-size: 13.5px;
   font-weight: 500;
   color: var(--lb-sidebar-text);
 }
 
-.outline-h1:not(:first-child) > .outline-item {
+#outline-content .outline-h1:not(:first-child) > .outline-item {
   margin-top: 6px;
 }
 
-.outline-h2 > .outline-item {
+#outline-content .outline-h2 > .outline-item {
   font-size: 13px;
   font-weight: 400;
   color: var(--lb-sidebar-text);
 }
 
-.outline-h2:not(:first-child) > .outline-item {
+#outline-content .outline-h2:not(:first-child) > .outline-item {
   margin-top: 2px;
 }
 
-.outline-h3 > .outline-item {
+#outline-content .outline-h3 > .outline-item {
   font-size: 12.5px;
   font-weight: 400;
   color: var(--lb-sidebar-folder);
 }
 
-.outline-h4 > .outline-item,
-.outline-h5 > .outline-item,
-.outline-h6 > .outline-item {
+#outline-content .outline-h4 > .outline-item,
+#outline-content .outline-h5 > .outline-item,
+#outline-content .outline-h6 > .outline-item {
   font-size: 12.5px;
   font-weight: 400;
   color: var(--lb-sidebar-faint);
+}
+
+#outline-content .outline-h1 > .outline-item:hover,
+#outline-content .outline-h2 > .outline-item:hover,
+#outline-content .outline-h3 > .outline-item:hover,
+#outline-content .outline-h4 > .outline-item:hover,
+#outline-content .outline-h5 > .outline-item:hover,
+#outline-content .outline-h6 > .outline-item:hover {
+  color: var(--text-color);
 }
 
 .outline-children {
   position: relative;
 }
 
-.outline-item-wrapper > .outline-children {
+#outline-content .outline-item-wrapper > .outline-children {
   border-left: 1px solid var(--lb-sidebar-guide);
-  margin-left: 9px;
+  margin-left: 15px;
+  padding-left: 0;
 }
 
-.outline-item.outline-item-active {
+#outline-content.no-collapse-outline .outline-item-wrapper > .outline-children,
+.no-collapse-outline #outline-content .outline-item-wrapper > .outline-children {
+  margin-left: 12px;
+}
+
+#outline-content .outline-item.outline-item-active {
   color: var(--lb-sidebar-active-text);
   font-weight: 500;
 }
 
-.outline-item.outline-item-active:hover {
+#outline-content .outline-item.outline-item-active:hover {
   background: var(--lb-sidebar-active);
   color: var(--lb-sidebar-active-text);
 }
 
-.outline-label {
+#outline-content .outline-label {
+  flex: 1;
+  min-width: 0;
   color: inherit;
+}
+
+#outline-content .outline-expander {
+  position: static;
+  float: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 1.5em;
+  margin: 0 4px 0 0;
+  padding: 0;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+
+#outline-content.no-collapse-outline .outline-expander,
+.no-collapse-outline #outline-content .outline-expander {
+  display: none;
+}
+
+#outline-content .outline-item-single > .outline-item > .outline-expander {
+  pointer-events: none;
 }
 
 #outline-content .outline-expander::before,
@@ -2335,10 +2409,9 @@ body {
   > .outline-item
   > .outline-expander:hover::before {
   content: "" !important;
-  display: inline-block;
+  display: block;
   width: 12px;
   height: 12px;
-  vertical-align: -1.5px;
   background-color: var(--lb-sidebar-icon);
   -webkit-mask-image: var(--lb-icon-chevron);
   mask-image: var(--lb-icon-chevron);
