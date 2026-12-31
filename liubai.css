@@ -89,9 +89,6 @@
   --lb-inline-code: #161616;
   --lb-inline-code-bg: rgba(6, 6, 6, 0.05);
 
-  --lb-mark-bg: rgba(43, 91, 140, 0.14);
-  --lb-mark-text: #183452;
-
   /* 代码块配色。 */
   --lb-code-bg: #ffffff;
   /* 没写语言的代码块在顶栏显示的名字；英文界面可改成 "Code block"。 */
@@ -474,17 +471,6 @@ body {
 #write .md-hr + h2,
 #write hr + h2 {
   margin-top: 2rem;
-}
-
-#write mark {
-  color: var(--lb-mark-text);
-  background: var(--lb-mark-bg);
-  padding: 0.08em 0.3em;
-  border-radius: 4px;
-}
-
-#write del {
-  color: var(--lb-muted);
 }
 
 #write kbd {
