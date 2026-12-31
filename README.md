@@ -1,6 +1,6 @@
 # Liubai（留白）— Typora 主题
 
-干净、克制、舒适的 Typora 中英文写作主题，提供浅色与深色两套：
+一套干净、耐看的 Typora 极简主题，注重排版留白与舒适阅读，提供浅色（Liubai）与深色（Liubai Dark）两套配色：
 
 - `liubai.css`：浅色
 - `liubai-dark.css`：深色
