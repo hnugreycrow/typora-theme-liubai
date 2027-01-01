@@ -623,9 +623,6 @@ body {
 #write img {
   max-width: 100%;
   height: auto;
-  border-radius: 10px;
-  border: 1px solid var(--lb-border);
-  box-shadow: var(--lb-shadow-sm);
 }
 
 #write .md-image > .md-meta {
@@ -2756,10 +2753,6 @@ footer.ty-footer {
   #write blockquote,
   #write img {
     break-inside: avoid;
-  }
-
-  #write img {
-    box-shadow: none;
   }
 
   #write .md-fences:not(.md-fences-advanced),

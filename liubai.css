@@ -627,9 +627,6 @@ body {
 #write img {
   max-width: 100%;
   height: auto;
-  border-radius: 10px;
-  border: 1px solid var(--lb-border);
-  box-shadow: var(--lb-shadow-sm);
 }
 
 #write .md-image > .md-meta {
